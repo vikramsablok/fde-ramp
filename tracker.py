@@ -24,19 +24,31 @@ def total_by_category(expenses):
 
 def main():
     expenses = load_expenses()
-    add_expense(expenses, "restaurant", 21.50)
-    add_expense(expenses, "groceries", 6.00)
-    add_expense(expenses, "restaurant", 10.00)
-    add_expense(expenses, "parking", 525.00)
-    add_expense(expenses, "groceries", 32.75)
-    add_expense(expenses, "groceries", 8.00)
-    add_expense(expenses, "groceries", 13.75)
-    add_expense(expenses, "restaurant", 42.75)
-    add_expense(expenses, "restaurant", 32.00)
-    add_expense(expenses, "groceries", 5.78)
-    save_expenses(expenses)
-    print(f"{len(expenses)} expenses, total {sum(e['amount'] for e in expenses):.2f}")
-    print(total_by_category(expenses))
+    # add_expense(expenses, "restaurant", 21.50)
+    # add_expense(expenses, "groceries", 6.00)
+    # add_expense(expenses, "restaurant", 10.00)
+    # add_expense(expenses, "parking", 525.00)
+    # add_expense(expenses, "groceries", 32.75)
+    # add_expense(expenses, "groceries", 8.00)
+    # add_expense(expenses, "groceries", 13.75)
+    # add_expense(expenses, "restaurant", 42.75)
+    # add_expense(expenses, "restaurant", 32.00)
+    # add_expense(expenses, "groceries", 5.78)
+    while True:
+        category = input("Category (or 'done' to finish): ").strip()
+        if category.lower() == "done":
+            break
+        if not category:
+            print("Category cannot be empty.")
+            continue
+
+        raw_amount = input(f"Amount for '{category}': ").strip()
+        if raw_amount.lower() == "done":
+            break
+        add_expense(expenses, category, raw_amount)
+        save_expenses(expenses)
+        print(f"{len(expenses)} expenses, total {sum(e['amount'] for e in expenses):.2f}")
+        print(total_by_category(expenses))
 
 if __name__ == "__main__":
     main()
