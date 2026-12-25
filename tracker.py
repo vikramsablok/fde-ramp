@@ -5,8 +5,13 @@ FILE = "expenses.json"
 def load_expenses():
     if not os.path.exists(FILE):
         return []
-    with open(FILE) as f:
-        return json.load(f)
+    try:
+        with open(FILE) as f:
+            return json.load(f)
+    except json.JSONDecodeError:
+        print(f"Warning: {FILE} is corrupted, starting with an empty list.")
+        return []
+
 
 def save_expenses(expenses):
     with open(FILE, "w") as f:
@@ -21,6 +26,14 @@ def total_by_category(expenses):
     for e in expenses:
         totals[e["category"]] = totals.get(e["category"], 0) + e["amount"]
     return totals
+def parse_amount(raw):
+    try:
+        amount = float(raw)
+    except ValueError:
+        return None
+    if amount <= 0:
+        return None
+    return amount
 
 def main():
     expenses = load_expenses()
@@ -45,7 +58,11 @@ def main():
         raw_amount = input(f"Amount for '{category}': ").strip()
         if raw_amount.lower() == "done":
             break
-        add_expense(expenses, category, raw_amount)
+        amount = parse_amount(raw_amount)
+        if amount is None:
+            print("Invalid amount. Please enter a positive number.")
+            continue
+        add_expense(expenses, category, amount)
         save_expenses(expenses)
         print(f"{len(expenses)} expenses, total {sum(e['amount'] for e in expenses):.2f}")
         print(total_by_category(expenses))
