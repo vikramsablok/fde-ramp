@@ -24,7 +24,7 @@ def add_expense(expenses, category, amount):
 def total_by_category(expenses):
     totals = {}
     for e in expenses:
-        totals[e["category"]] = totals.get(e["category"], 0) + e["amount"]
+        totals[e["category"].strip().lower()] = totals.get(e["category"].strip().lower(), 0) + e["amount"]
     return totals
 def parse_amount(raw):
     try:
