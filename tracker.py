@@ -1,5 +1,23 @@
 import json, os
 
+# ```python
+class Expense:
+    def __init__(self, category, amount):
+        self.category = category.strip().lower()
+        self.amount = float(amount)
+
+    def to_dict(self):
+        return {"category": self.category, "amount": self.amount}
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["category"], data["amount"])
+
+    def __repr__(self):
+        return f"Expense(category={self.category!r}, amount={self.amount:.2f})"
+
+#```
+
 FILE = "expenses.json"
 
 def load_expenses():
@@ -7,7 +25,7 @@ def load_expenses():
         return []
     try:
         with open(FILE) as f:
-            return json.load(f)
+            return [Expense.from_dict(item) for item in json.load(f)]
     except json.JSONDecodeError:
         print(f"Warning: {FILE} is corrupted, starting with an empty list.")
         return []
@@ -15,16 +33,17 @@ def load_expenses():
 
 def save_expenses(expenses):
     with open(FILE, "w") as f:
-        json.dump(expenses, f, indent=2)
+        json.dump([e.to_dict() for e in expenses], f, indent=2)
 
 def add_expense(expenses, category, amount):
-    expenses.append({"category": category, "amount": float(amount)})
+    expenses.append(Expense(category, amount))
     return expenses
 
 def total_by_category(expenses):
     totals = {}
     for e in expenses:
-        totals[e["category"].strip().lower()] = totals.get(e["category"].strip().lower(), 0) + e["amount"]
+        category = e.category.strip().lower()
+        totals[category] = totals.get(category, 0) + e.amount
     return totals
 def parse_amount(raw):
     try:
@@ -37,16 +56,6 @@ def parse_amount(raw):
 
 def main():
     expenses = load_expenses()
-    # add_expense(expenses, "restaurant", 21.50)
-    # add_expense(expenses, "groceries", 6.00)
-    # add_expense(expenses, "restaurant", 10.00)
-    # add_expense(expenses, "parking", 525.00)
-    # add_expense(expenses, "groceries", 32.75)
-    # add_expense(expenses, "groceries", 8.00)
-    # add_expense(expenses, "groceries", 13.75)
-    # add_expense(expenses, "restaurant", 42.75)
-    # add_expense(expenses, "restaurant", 32.00)
-    # add_expense(expenses, "groceries", 5.78)
     while True:
         category = input("Category (or 'done' to finish): ").strip()
         if category.lower() == "done":
@@ -62,9 +71,11 @@ def main():
         if amount is None:
             print("Invalid amount. Please enter a positive number.")
             continue
+
         add_expense(expenses, category, amount)
         save_expenses(expenses)
-        print(f"{len(expenses)} expenses, total {sum(e['amount'] for e in expenses):.2f}")
+        total = sum(expense.amount for expense in expenses)
+        print(f"{len(expenses)} expenses, total {total:.2f}")
         print(total_by_category(expenses))
 
 if __name__ == "__main__":

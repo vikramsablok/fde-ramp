@@ -26,5 +26,13 @@
   {
     "category": "restaurant",
     "amount": 10.0
+  },
+  {
+    "category": "grocerry",
+    "amount": 12.5
+  },
+  {
+    "category": "grocerry",
+    "amount": 10.0
   }
 ]
