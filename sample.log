@@ -1,0 +1,12 @@
+2027-01-02 08:00:01 INFO Application started
+2027-01-02 08:00:03 INFO Loading configuration
+2027-01-02 08:00:05 WARNING Disk usage is above 80 percent
+Health check in progress
+2027-01-02 08:00:08 ERROR Failed to connect to database
+2027-01-02 08:00:10 INFO Retrying database connection
+2027-01-02 08:00:08 ERROR Failed to connect to database
+2027-01-02 08:00:15 WARNING Request took longer than 2 seconds
+2027-01-02 08:00:18 INFO Database connection restored
+Background worker polling
+2027-01-02 08:00:22 ERROR Timeout while reading cache
+2027-01-02 08:00:25 INFO Application shutdown complete
