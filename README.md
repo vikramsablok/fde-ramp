@@ -34,6 +34,12 @@ Add `--json` for machine-readable output:
 python log_analyser.py sample.log --json
 ```
 
+Use `--level` to include only one level:
+
+```powershell
+python log_analyser.py sample.log --level ERROR --json
+```
+
 Example output:
 
 ```json
@@ -53,6 +59,11 @@ Example output:
       "2027-01-02 08:00:22 ERROR Timeout while reading cache",
       1
     ]
-  ]
+  ],
+  "first_timestamp": "2027-01-02 08:00:01",
+  "last_timestamp": "2027-01-02 08:00:25",
+  "errors_per_hour": {
+    "2027-01-02 08:00": 3
+  }
 }
 ```
